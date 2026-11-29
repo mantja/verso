@@ -395,11 +395,16 @@ export function clearingRainbow(elapsed) {
 }
 export function eveningMoon(elapsed) {
   const sky = weather(elapsed).key;
-  const hour = clock(elapsed).hour;
+  const { hour, day } = clock(elapsed);
   if ((sky !== "clear" && sky !== "clearing") || hour <= 18) return null;
+  const stage = Math.floor((day - 1) / 4) % 4;
+  const names = ["Täysikuu", "Vähenevä puolikuu", "Kapea kuunsirppi", "Kasvava puolikuu"];
+  const light = [1, 0.65, 0.35, 0.65][stage];
   return {
     strength: Math.min(1, hour - 18, 24 - hour),
-    label: "Kuu piirtää vaalean valosillan saaren viereen merelle.",
+    stage,
+    light,
+    label: `${names[stage]} piirtää ${stage === 0 ? "vaalean" : "hennon"} valosillan saaren viereen merelle.`,
   };
 }
 export function eveningStars(elapsed) {

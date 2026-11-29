@@ -214,6 +214,10 @@ Canvas resident selection uses CSS-pixel distances with a minimum 22-pixel radiu
 
 Playback and planting controls have at least 44-pixel touch targets. Inline SVG pause/play symbols replace font-dependent characters, retaining Finnish accessible action names and saved playback preferences. No simulation or save changes.
 
+## The moon keeps its own rhythm — v0.48.0
+
+The fair-weather evening moon follows a stylized sixteen-island-day cycle: full, waning half, crescent and waxing half, four days each. Halo and reflection follow its light. The weather note names the visible shape. Existing world time determines the cycle, so old saves, pause and reduced motion need no new state.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.

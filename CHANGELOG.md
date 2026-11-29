@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.48.0 · 2026-11-29 · Kuulla on oma rytminsä
+
+The evening moon changes every four island days through a stylized sixteen-day cycle: full, waning half, crescent and waxing half. Its halo and sea reflection dim with the illuminated shape. The weather note and canvas description name the visible phase. This brings slow variation to the familiar evening without a task, new save field or external service; existing island time controls it.
+
+Verification: npm ci, all 56 tests, build, Wrangler dry-run from public/ and diff check passed. The new test covers all four phases on clear and clearing days, light strength, the sixteen-day repeat and save restoration. Existing tests cover weather and time boundaries. Chromium at 1200 and 390 pixels checked all four rendered phases and weather descriptions, unchanged paused saves with a planted tree after reload, and resuming. Mobile used reduced motion. Renderings were visually inspected with no page errors or horizontal overflow.
+
 ## 0.47.2 · 2026-11-28 · Rauhallinen ote aikaan
 
 Playback and planting controls now provide at least 44-pixel touch targets. Pause/play use inline SVG in the interface color instead of font-dependent symbols that could render as a bright emoji. Finnish accessible action names and saved playback preferences remain intact. The mobile map caption retains its spacing above the taller controls. No simulation or save changes.

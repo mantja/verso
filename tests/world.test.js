@@ -1245,3 +1245,21 @@ test("paused walkers keep exact positions across repeated visits and resume on l
     assert.ok(restored.people.every(p => terrain(Math.round(p.x), Math.round(p.y))));
   }
 });
+
+
+test("moon cycles slowly through four shapes without changing saved time", () => {
+  const at = (day) => (day - 1) * DAY + 13 * DAY / 24;
+  const labels = ["Täysikuu", "Vähenevä puolikuu", "Kapea kuunsirppi", "Kasvava puolikuu"];
+  for (let stage = 0; stage < 4; stage++) {
+    for (const offset of [1, 4]) {
+      const world = newWorld();
+      world.elapsed = at(stage * 4 + offset);
+      const moon = eveningMoon(world.elapsed);
+      assert.equal(moon.stage, stage);
+      assert.ok(moon.label.startsWith(labels[stage]));
+      assert.equal(moon.light, [1, .65, .35, .65][stage]);
+      assert.deepEqual(eveningMoon(restore(serialize(world)).elapsed), moon);
+      assert.deepEqual(eveningMoon(world.elapsed + 16 * DAY), moon);
+    }
+  }
+});

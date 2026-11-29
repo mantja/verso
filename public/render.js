@@ -950,18 +950,35 @@ function drawMoon(c, moon) {
   if (!moon) return;
   c.save();
   c.translate(206, 107);
-  c.globalAlpha = moon.strength;
+  c.globalAlpha = moon.strength * moon.light;
   const halo = c.createRadialGradient(0, 0, 25, 0, 0, 67);
   halo.addColorStop(0, "#fff4ce70");
   halo.addColorStop(1, "#fff4ce00");
   oval(c, 0, 0, 67, 67, halo);
+  c.globalAlpha = moon.strength;
+  c.save();
+  c.beginPath();
+  c.arc(0, 0, 28, 0, Math.PI * 2);
+  c.clip();
+  if (moon.stage === 1 || moon.stage === 3) {
+    c.beginPath();
+    c.rect(moon.stage === 1 ? -28 : 0, -28, 28, 56);
+    c.clip();
+  } else if (moon.stage === 2) {
+    // Cut the unlit disc from a crescent without painting over the sea.
+    c.beginPath();
+    c.arc(0, 0, 28, 0, Math.PI * 2);
+    c.arc(-12, -4, 28, 0, Math.PI * 2);
+    c.clip("evenodd");
+  }
   oval(c, 0, 0, 28, 28, "#fff2cc");
   oval(c, -9, -6, 5, 3, "#e7dcb955");
   oval(c, 5, 10, 7, 4, "#e7dcb955");
+  c.restore();
   for (let i = 0; i < 19; i++) {
     const spread = 6 + i * 2.1;
     const x = (noise(i, 37) - 0.5) * spread;
-    c.globalAlpha = moon.strength * (0.76 - i * 0.027);
+    c.globalAlpha = moon.strength * moon.light * (0.76 - i * 0.027);
     oval(c, x, 43 + i * 9, spread, 1.6 + i * 0.11, "#fff2ce");
   }
   c.restore();
