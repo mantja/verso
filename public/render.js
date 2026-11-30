@@ -946,10 +946,11 @@ function drawStars(c, stars) {
   }
   c.restore();
 }
-function drawMoon(c, moon) {
+function drawMoon(c, moon, canvasWidth) {
   if (!moon) return;
   c.save();
-  c.translate(206, 107);
+  // Leave 52 CSS pixels above the disc for the map header on narrow screens.
+  c.translate(206, Math.max(107, 28 + 52 * W / canvasWidth));
   c.globalAlpha = moon.strength * moon.light;
   const halo = c.createRadialGradient(0, 0, 25, 0, 0, 67);
   halo.addColorStop(0, "#fff4ce70");
@@ -1140,7 +1141,7 @@ export function createRenderer(canvas) {
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
     ctx.drawImage(backdrop, 0, 0);
     drawStars(ctx, eveningStars(world.elapsed));
-    drawMoon(ctx, eveningMoon(world.elapsed));
+    drawMoon(ctx, eveningMoon(world.elapsed), canvas.clientWidth);
     drawRainbow(ctx, world.elapsed);
     drawCranes(ctx, morningCranes(world.elapsed), reducedMotion);
     ctx.drawImage(base, 0, 0);

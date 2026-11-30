@@ -218,6 +218,10 @@ Playback and planting controls have at least 44-pixel touch targets. Inline SVG 
 
 The fair-weather evening moon follows a stylized sixteen-island-day cycle: full, waning half, crescent and waxing half, four days each. Halo and reflection follow its light. The weather note names the visible shape. Existing world time determines the cycle, so old saves, pause and reduced motion need no new state.
 
+## Space above the moon — v0.48.1
+
+The moon and reflection move down on narrow canvases, leaving 52 CSS pixels above the disc for the map header. Desktop composition stays the same. Resizing a paused island uses the existing redraw invalidation; time, phases and saves are unchanged.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.

@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.48.1 · 2026-11-30 · Kuulle tilaa näkyä
+
+The moon and its reflection move down on narrow canvases, leaving 52 CSS pixels above the disc for the map header. Previously the mobile header could cover the newly varying moon shape. Desktop placement stays unchanged; moon timing, light and personal saves are unaffected.
+
+Verification: npm ci, all 56 tests, build, Wrangler dry-run from public/ and diff check passed. Chromium checked all four phases at 1200, 390 and 320 pixels, measured header clearance and unchanged desktop placement, resized while paused, restored identical saves with a planted tree, resumed time and switched reduced motion. Desktop and mobile renderings were visually inspected, with no page errors or horizontal overflow.
+
 ## 0.48.0 · 2026-11-29 · Kuulla on oma rytminsä
 
 The evening moon changes every four island days through a stylized sixteen-day cycle: full, waning half, crescent and waxing half. Its halo and sea reflection dim with the illuminated shape. The weather note and canvas description name the visible phase. This brings slow variation to the familiar evening without a task, new save field or external service; existing island time controls it.
