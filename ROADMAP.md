@@ -222,6 +222,10 @@ The fair-weather evening moon follows a stylized sixteen-island-day cycle: full,
 
 The moon and reflection move down on narrow canvases, leaving 52 CSS pixels above the disc for the map header. Desktop composition stays the same. Resizing a paused island uses the existing redraw invalidation; time, phases and saves are unchanged.
 
+## Retrying a temporary save failure — v0.48.2
+
+A write error no longer disables saving for the rest of the visit. Existing periodic and action-triggered saves retry, restoring the normal status on success. If startup could not read storage, saving stays disabled to avoid overwriting an unread personal island. Save format and simulation are unchanged.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.

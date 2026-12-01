@@ -43,12 +43,14 @@ import {
 import { createRenderer, portrait, pickResident } from "./render.js";
 const $ = (id) => document.getElementById(id);
 let world,
-  canSave = true;
+  canSave = true,
+  loadedSave = true;
 try {
   world = restore(localStorage.getItem(STORAGE_KEY));
 } catch {
   world = newWorld();
   canSave = false;
+  loadedSave = false;
 }
 let selected = null,
   last = 0,
@@ -83,15 +85,17 @@ function select(id) {
   draw(world, selected, reducedMotion);
 }
 function save() {
-  if (!canSave) return;
+  // Never overwrite an island that could not be read at startup.
+  if (!loadedSave) return;
   try {
     localStorage.setItem(STORAGE_KEY, serialize(world));
+    canSave = true;
   } catch {
     canSave = false;
   }
   $("save-status").textContent = canSave
     ? "Tallentuu tähän selaimeen."
-    : "Tallennus ei ole käytettävissä. Maailma säilyy vain tämän käynnin ajan.";
+    : "Tallennus ei onnistunut. Yritämme uudelleen; viime muutokset ovat toistaiseksi vain tässä näkymässä.";
 }
 function updateUI() {
   const time = clock(world.elapsed);

@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.48.2 · 2026-12-01 · Saari yrittää muistaa uudelleen
+
+A temporary storage write failure no longer disables saving for the entire visit. Existing periodic and action-triggered saves retry, and the status confirms recovery. Startup read failures still prevent writes, protecting any unread personal island. Save format and simulation are unchanged.
+
+Verification: npm ci, all 56 tests, build, Wrangler dry-run from public/ and diff check passed. Chromium at 1200 and 390 pixels injected repeated quota failures, checked periodic and action-triggered recovery, restored planted trees after reload and confirmed that startup read failures never overwrite the old save. Both layouts and error messages were visually inspected, with no page errors or horizontal overflow.
+
 ## 0.48.1 · 2026-11-30 · Kuulle tilaa näkyä
 
 The moon and its reflection move down on narrow canvases, leaving 52 CSS pixels above the disc for the map header. Previously the mobile header could cover the newly varying moon shape. Desktop placement stays unchanged; moon timing, light and personal saves are unaffected.
