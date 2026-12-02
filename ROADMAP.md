@@ -226,6 +226,10 @@ The moon and reflection move down on narrow canvases, leaving 52 CSS pixels abov
 
 A write error no longer disables saving for the rest of the visit. Existing periodic and action-triggered saves retry, restoring the normal status on success. If startup could not read storage, saving stays disabled to avoid overwriting an unread personal island. Save format and simulation are unchanged.
 
+## A wake behind the sail — v0.49.0
+
+Four pale ripples broaden and fade behind the existing boat. They follow its position, pause and reduced-motion behavior without another animation clock or saved state. The weather note names the wake.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.

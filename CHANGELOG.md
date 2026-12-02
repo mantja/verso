@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.49.0 · 2026-12-02 · Vene jättää jäljen veteen
+
+Four pale ripples broaden and fade behind the red-sailed boat, making its direction clearer and adding a quiet detail to the sea. The wake follows the existing boat position, pause and reduced-motion behavior. The accessible weather description names it. No simulation or save-format changes.
+
+Verification: npm ci, all 56 tests, build, Wrangler dry-run from public/ and diff check passed. Chromium at 1200 and 390 pixels checked the wake in clear and clearing weather, its absence in mist, rain and evening, paused rendering, reduced motion and unchanged planted-tree saves after reload. Desktop and mobile renderings were visually inspected; no page errors or horizontal overflow occurred.
+
 ## 0.48.2 · 2026-12-01 · Saari yrittää muistaa uudelleen
 
 A temporary storage write failure no longer disables saving for the entire visit. Existing periodic and action-triggered saves retry, and the status confirms recovery. Startup read failures still prevent writes, protecting any unread personal island. Save format and simulation are unchanged.

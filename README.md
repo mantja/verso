@@ -12,7 +12,7 @@ An original, procedurally drawn isometric island with three inhabitants: Aava, O
 
 When two current movement trails overlap on the same path, a small woven mark briefly reveals the shared patch before disappearing with the movement. Beside the forest path stone, growing moss softly tints the nearest passing mark before it vanishes.
 
-A red-sailed wooden boat crosses the water offshore on clear and clearing days between 06:00 and 18:00 island time.
+A red-sailed wooden boat leaves a pale, spreading wake as it crosses the water offshore on clear and clearing days between 06:00 and 18:00 island time.
 
 On clear and clearing evenings, seven still stars form an arc above the island after 20:00, fading before midnight.
 

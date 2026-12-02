@@ -422,7 +422,7 @@ export function sailPassage(elapsed) {
   const hour = clock(elapsed).hour;
   if ((sky !== "clear" && sky !== "clearing") || hour < 6 || hour >= 18)
     return null;
-  return { progress: (hour - 6) / 12, label: "Saaren edustalla kulkee punapurjeinen vene." };
+  return { progress: (hour - 6) / 12, label: "Saaren edustalla kulkee punapurjeinen vene, jonka perässä leviää vaalea vana." };
 }
 export function morningCranes(elapsed) {
   const hour = clock(elapsed).hour;

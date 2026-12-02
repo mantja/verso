@@ -901,6 +901,18 @@ function drawSailboat(c, passage, reducedMotion) {
   const progress = reducedMotion ? 0.76 : passage.progress;
   c.save();
   c.translate(-65 + (W + 130) * progress, 684 + 12 * Math.sin(progress * Math.PI));
+  // Broadening, fading ripples trail the stern; no separate animation clock.
+  c.lineWidth = 2;
+  c.lineCap = "round";
+  for (let i = 0; i < 4; i++) {
+    const x = -49 - i * 25;
+    const spread = 7 + i * 4;
+    c.strokeStyle = `rgba(240,246,222,${0.55 - i * 0.12})`;
+    c.beginPath();
+    c.moveTo(x + 13, 4 - spread);
+    c.quadraticCurveTo(x - 9, 4, x + 13, 4 + spread);
+    c.stroke();
+  }
   oval(c, 0, 7, 51, 5, "#67998f66");
   polygon(c, [[-7, 10], [-39, 15], [-9, 32]], "#bc76633b");
   c.fillStyle = "#70503d";
