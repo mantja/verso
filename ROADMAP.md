@@ -230,6 +230,10 @@ A write error no longer disables saving for the rest of the visit. Existing peri
 
 Four pale ripples broaden and fade behind the existing boat. They follow its position, pause and reduced-motion behavior without another animation clock or saved state. The weather note names the wake.
 
+## Returning from the weather note — v0.49.1
+
+Escape now closes the weather disclosure even after keyboard focus moves outside it. Focus stays on the current control; inside the disclosure it returns to the summary. Existing outside-tap and native summary toggling remain available. No save or simulation changes.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.

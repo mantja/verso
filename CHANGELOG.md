@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.49.1 · 2026-12-03 · Takaisin maiseman äärelle
+
+Escape now dismisses the weather note after keyboard focus moves to another control. Previously its key handler only worked inside the disclosure. Focus remains on the current outside control, or returns to the summary when inside. This makes keyboard dismissal consistent without changing native toggling, outside taps, simulation or personal saves.
+
+Verification: npm ci, all 56 tests, build, Wrangler dry-run from public/ and diff check passed. Chromium at 1200 and 390 pixels checked Escape inside and outside the disclosure, focus preservation, Enter/Space toggling, inside/outside clicks or taps, the underlying pause action and a planted tree after reload. Layouts were visually inspected with no page errors or horizontal overflow.
+
 ## 0.49.0 · 2026-12-02 · Vene jättää jäljen veteen
 
 Four pale ripples broaden and fade behind the red-sailed boat, making its direction clearer and adding a quiet detail to the sea. The wake follows the existing boat position, pause and reduced-motion behavior. The accessible weather description names it. No simulation or save-format changes.

@@ -202,10 +202,10 @@ const weatherPanel = $("weather-panel");
 document.addEventListener("pointerdown", (event) => {
   if (weatherPanel.open && !weatherPanel.contains(event.target)) weatherPanel.open = false;
 });
-weatherPanel.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && weatherPanel.open) {
     weatherPanel.open = false;
-    $("weather").focus();
+    if (weatherPanel.contains(document.activeElement)) $("weather").focus();
   }
 });
 function showPlaybackState() {
