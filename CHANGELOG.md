@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.49.2 · 2026-12-04 · Askel jatkuu samaan suuntaan
+
+Persist the next walking tile so restoring a resident between tiles does not send them backwards to the rounded tile. Optional v3 data preserves older saves; invalid or non-adjacent waypoints are ignored. No interface or hosting changes.
+
+Validation: npm ci, 57 tests, deployment dry-run, build and diff check. Regression coverage compares uninterrupted and restored walking and rejects malformed waypoints. Production verification is reported separately.
+
 ## 0.49.1 · 2026-12-03 · Takaisin maiseman äärelle
 
 Escape now dismisses the weather note after keyboard focus moves to another control. Previously its key handler only worked inside the disclosure. Focus remains on the current outside control, or returns to the summary when inside. This makes keyboard dismissal consistent without changing native toggling, outside taps, simulation or personal saves.

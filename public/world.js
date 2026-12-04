@@ -974,7 +974,7 @@ export function serialize(world) {
     memories: world.memories,
     planted: world.planted,
     events: world.events,
-    people: world.people.map(({ x, y }) => ({ x, y })),
+    people: world.people.map(({ x, y, route }) => ({ x, y, next: route[0] })),
   });
 }
 export function restore(raw) {
@@ -1057,6 +1057,13 @@ export function restore(raw) {
         ) {
           fresh.people[i].x = p.x;
           fresh.people[i].y = p.y;
+          // Keep the direction of an unfinished step across reloads.
+          const next = p.next;
+          if (Array.isArray(next) && next.length === 2 &&
+              next.every(Number.isInteger) && terrain(...next) &&
+              Math.hypot(next[0] - p.x, next[1] - p.y) <= 1 &&
+              (next[0] === p.x || next[1] === p.y))
+            fresh.people[i].route = [[...next]];
         }
       });
     // Restore descriptions without advancing time or recording new events.

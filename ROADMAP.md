@@ -234,6 +234,10 @@ Four pale ripples broaden and fade behind the existing boat. They follow its pos
 
 Escape now closes the weather disclosure even after keyboard focus moves outside it. Focus stays on the current control; inside the disclosure it returns to the summary. Existing outside-tap and native summary toggling remain available. No save or simulation changes.
 
+## Walking continuity — v0.49.2
+
+An optional validated next tile preserves walking direction across reloads. Older personal saves remain supported.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.

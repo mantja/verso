@@ -1263,3 +1263,22 @@ test("moon cycles slowly through four shapes without changing saved time", () =>
     }
   }
 });
+
+
+test("reload preserves the next walking step without changing old saves", () => {
+  const world = newWorld();
+  step(world, 0.2);
+  const saved = serialize(world);
+  const restored = restore(saved);
+  step(world, 0.1);
+  step(restored, 0.1);
+  assert.deepEqual(restored.people.map(({x,y}) => ({x,y})), world.people.map(({x,y}) => ({x,y})));
+  const legacy = JSON.parse(saved);
+  legacy.people.forEach(p => delete p.next);
+  assert.equal(restore(JSON.stringify(legacy)).elapsed, legacy.elapsed);
+  for (const next of [[999,999], [null,0], [1.5,2], "bad"]) {
+    const malformed = JSON.parse(saved);
+    malformed.people.forEach(p => p.next = next);
+    assert.deepEqual(restore(JSON.stringify(malformed)).people.map(p => p.route), [[],[],[]]);
+  }
+});
