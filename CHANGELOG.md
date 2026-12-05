@@ -1,5 +1,11 @@
 # Verso — development diary
 
+## 0.49.3 · 2026-12-05 · Askeleet pysyvät maalla
+
+Restore only positions on horizontal or vertical edges with land at both endpoints. Rounding alone accepted malformed positions extending into water or between diagonal tiles. Invalid coordinates reset only that resident to home; valid walking positions, time, trees and events remain intact. Save schema remains v3.
+
+Validation: npm ci, 58 tests, build, direct-public deployment dry-run and diff check. Regression checks cover shoreline and diagonal corruption with preservation of unaffected data. No interactive UI or layout changes; no browser inspection performed. Production verification reported separately.
+
 ## 0.49.2 · 2026-12-04 · Askel jatkuu samaan suuntaan
 
 Persist the next walking tile so restoring a resident between tiles does not send them backwards to the rounded tile. Optional v3 data preserves older saves; invalid or non-adjacent waypoints are ignored. No interface or hosting changes.

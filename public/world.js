@@ -1053,7 +1053,10 @@ export function restore(raw) {
           p &&
           Number.isFinite(p.x) &&
           Number.isFinite(p.y) &&
-          terrain(Math.round(p.x), Math.round(p.y))
+          // A saved step must lie on a horizontal or vertical land edge.
+          (Number.isInteger(p.x) || Number.isInteger(p.y)) &&
+          terrain(Math.floor(p.x), Math.floor(p.y)) &&
+          terrain(Math.ceil(p.x), Math.ceil(p.y))
         ) {
           fresh.people[i].x = p.x;
           fresh.people[i].y = p.y;

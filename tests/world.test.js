@@ -1282,3 +1282,28 @@ test("reload preserves the next walking step without changing old saves", () => 
     assert.deepEqual(restore(JSON.stringify(malformed)).people.map(p => p.route), [[],[],[]]);
   }
 });
+
+
+test("invalid saved positions cannot put residents across a shoreline", () => {
+  const world = newWorld();
+  step(world, 0.2);
+  plantTree(world);
+  const data = JSON.parse(serialize(world));
+  let shore;
+  for (let y = 0; y < 25; y++) for (let x = 0; x < 24; x++) {
+    if (terrain(x,y) && !terrain(x+1,y)) shore = {x:x+0.2,y};
+  }
+  assert.ok(shore);
+  for (const position of [shore, {x:10.2,y:10.2}]) {
+    const broken = structuredClone(data);
+    broken.people[0] = position;
+    const restored = restore(JSON.stringify(broken));
+    assert.equal(restored.people[0].x, newWorld().people[0].x);
+    assert.equal(restored.people[0].y, newWorld().people[0].y);
+    assert.equal(restored.elapsed, data.elapsed);
+    assert.deepEqual(restored.planted, data.planted);
+    assert.deepEqual(restored.events, data.events);
+    assert.equal(restored.people[1].x, data.people[1].x);
+    assert.equal(restored.people[1].y, data.people[1].y);
+  }
+});

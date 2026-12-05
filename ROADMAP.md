@@ -238,6 +238,10 @@ Escape now closes the weather disclosure even after keyboard focus moves outside
 
 An optional validated next tile preserves walking direction across reloads. Older personal saves remain supported.
 
+## Safe restored steps — v0.49.3
+
+Restored positions must lie on a land tile or an orthogonal edge between two land tiles. Malformed positions recover per resident without discarding the island.
+
 ## Next question
 
 What would make a familiar part of the island worth exploring anew at a glance? Choose freely; the previous suggestion about moss and night lights is deferred, not a requirement. Jani's feedback on 2026-11-03 favored changes noticeable in the world before reading the report. Calm does not have to mean tiny.
